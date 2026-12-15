@@ -5,10 +5,6 @@ public import IETF_RFC_9110
 
 extension HTTP {
 
-    /// A typed value that a server keeps in one cookie of its client.
-    ///
-    /// The cookie names the session, gives its attributes and codes its value.
-    /// A request without the cookie, or with one that cannot be read, carries the initial value.
     public struct Session<Coder: HTTP.Body.Coder.`Protocol`>: Sendable
     where Coder: Sendable, Coder.Output: Equatable & Sendable {
 
@@ -25,10 +21,7 @@ extension HTTP {
 
 extension HTTP.Session {
 
-    public typealias Value = Coder.Output
-
-    /// The session the request carries.
-    public func value(of request: HTTP.Router.Request) -> Value {
+    public func value(of request: HTTP.Router.Request) -> Coder.Output {
         var request = request
         do throws(HTTP.Router.Error) {
             return try HTTP.Cookie.Field(cookie.name, cookie.coder).parse(&request)
@@ -37,7 +30,6 @@ extension HTTP.Session {
         }
     }
 
-    /// Answers the request with its session at hand, and sends the session back only when the answer changed it.
     public func answer(
         _ request: HTTP.Router.Request,
         with handler: (Current) async -> HTTP.Router.Response

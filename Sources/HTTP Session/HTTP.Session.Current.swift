@@ -2,18 +2,20 @@ public import HTTP
 
 extension HTTP.Session {
 
-    /// The session of one request while it is answered.
     public actor Current {
 
-        public private(set) var value: Value
+        public private(set) var value: Coder.Output
 
-        public init(_ value: Value) {
+        public init(_ value: Coder.Output) {
             self.value = value
         }
+    }
+}
 
-        /// Changes the session, and gives back what the change read from it.
-        public func change<Result: Sendable>(_ body: @Sendable (inout Value) -> Result) -> Result {
-            body(&value)
-        }
+extension HTTP.Session.Current {
+
+    /// Changes the value, and gives back what the change read.
+    public func change<Result: Sendable>(_ body: @Sendable (inout Coder.Output) -> Result) -> Result {
+        body(&value)
     }
 }
