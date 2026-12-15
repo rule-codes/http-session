@@ -1,0 +1,2 @@
+description: Use this package when a server keeps a typed value in one cookie of its client (who is signed in, a message to show once), reads it from each request and sends it back only when the answer changed it.
+class: composition
