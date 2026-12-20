@@ -3,6 +3,7 @@ import Coder
 import HTTP
 import HTTP_Router
 import HTTP_Session
+import IANA_Media_Types
 import IETF_RFC_3986
 import IETF_RFC_6265
 import IETF_RFC_9110
@@ -115,7 +116,7 @@ extension `HTTP.Session Tests` {
 
         typealias Body = Never
 
-        static var contentType: HTTP.MediaType { HTTP.MediaType("text", "plain") }
+        static var contentType: HTTP.MediaType { .plain }
 
         func parse(_ input: inout [Byte]) throws(HTTP.Router.Error) -> Swift.Int {
             guard let visits = Swift.Int(Swift.String(decoding: input.map(\.bitPattern), as: UTF8.self)) else {
