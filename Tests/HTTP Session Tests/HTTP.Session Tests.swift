@@ -9,7 +9,7 @@ import IETF_RFC_6265
 import IETF_RFC_9110
 import Testing
 
-@Suite
+@Suite(.timeLimit(.minutes(1)))
 struct `HTTP.Session Tests` {
 
     static func session() throws -> HTTP.Session<Visits> {
