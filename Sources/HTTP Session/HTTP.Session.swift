@@ -45,3 +45,5 @@ extension HTTP.Session {
         return response
     }
 }
+
+extension HTTP.Session: Swift.Equatable where Coder: Swift.Equatable {}
