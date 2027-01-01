@@ -71,8 +71,8 @@ struct `HTTP.Session Tests` {
             await current.change { $0 = 9 }
             return .blank
         }
-        let sent = try IETF.RFC.`10025`.Set.Cookie(try #require(response.headers[.setCookie].first?.text))
-        #expect(session.value(of: Self.request(sent.pair.serialized)) == 9)
+        let sent = try IETF.RFC.`10025`.Set.Cookie.Received(try #require(response.headers[.setCookie].first?.text))
+        #expect(session.value(of: Self.request("\(sent.name)=\(sent.value)")) == 9)
     }
 
     @Test
