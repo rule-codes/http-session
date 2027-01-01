@@ -29,7 +29,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `HTTP.Session.answer(_:with:)`() async throws {
             let session = HTTP.Session(try Self.cookie(), initial: 0)
             let request = HTTP.Router.Request.blank
@@ -49,7 +49,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `HTTP.Session.Current.change(_:)`() async {
             let current = HTTP.Session<Visits>.Current(0)
             await Self.record("HTTP.Session.Current.change(_:)", expected: 0) {

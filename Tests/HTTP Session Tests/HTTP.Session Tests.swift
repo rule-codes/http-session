@@ -7,9 +7,10 @@ import IANA_Media_Types
 import IETF_RFC_3986
 import IETF_RFC_6265
 import IETF_RFC_9110
+import Standard_Library_Extensions_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `HTTP.Session Tests` {
 
     static func session() throws -> HTTP.Session<Visits> {
