@@ -5,7 +5,7 @@ import HTTP_Router
 import HTTP_Session
 import IANA_Media_Types
 import IETF_RFC_3986
-import IETF_RFC_6265
+import IETF_RFC_10025
 import IETF_RFC_9110
 import Standard_Library_Extensions_Test_Support
 import Testing
@@ -15,7 +15,7 @@ struct `HTTP.Session Tests` {
 
     static func session() throws -> HTTP.Session<Visits> {
         HTTP.Session(
-            HTTP.Cookie.Set(try IETF.RFC.`6265`.Cookie.Name("visits"), Visits(), path: [], maxAge: .seconds(60), httpOnly: true),
+            HTTP.Cookie.Set(try IETF.RFC.`10025`.Cookie.Name("visits"), Visits(), path: [], maxAge: .seconds(60), httpOnly: true),
             initial: 0
         )
     }
@@ -71,7 +71,7 @@ struct `HTTP.Session Tests` {
             await current.change { $0 = 9 }
             return .blank
         }
-        let sent = try IETF.RFC.`6265`.Set.Cookie(try #require(response.headers[.setCookie].first?.text))
+        let sent = try IETF.RFC.`10025`.Set.Cookie(try #require(response.headers[.setCookie].first?.text))
         #expect(session.value(of: Self.request(sent.pair.serialized)) == 9)
     }
 

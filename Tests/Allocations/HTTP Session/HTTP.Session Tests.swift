@@ -4,12 +4,12 @@
     import HTTP
     import HTTP_Router
     import HTTP_Session
-    import IETF_RFC_6265
+    import IETF_RFC_10025
     import Testing
 
     extension Allocations {
         static func cookie() throws -> HTTP.Cookie.Set<Visits> {
-            HTTP.Cookie.Set(try IETF.RFC.`6265`.Cookie.Name("visits"), Visits())
+            HTTP.Cookie.Set(try IETF.RFC.`10025`.Cookie.Name("visits"), Visits())
         }
 
         @Test

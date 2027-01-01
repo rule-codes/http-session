@@ -21,7 +21,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Cookie"]),
         .package(url: "https://github.com/rule-codes/iana-media-types", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-6265", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-10025", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
@@ -45,7 +45,7 @@ let package = Package(
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "IANA Media Types", package: "iana-media-types"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 6265", package: "ietf-rfc-6265"),
+                .product(name: "IETF RFC 10025", package: "ietf-rfc-10025"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
