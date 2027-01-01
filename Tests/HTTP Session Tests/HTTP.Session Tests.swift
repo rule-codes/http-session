@@ -4,8 +4,8 @@ import HTTP
 import HTTP_Router
 import HTTP_Session
 import IANA_Media_Types
-import IETF_RFC_3986
 import IETF_RFC_10025
+import IETF_RFC_3986
 import IETF_RFC_9110
 import Standard_Library_Extensions_Test_Support
 import Testing
