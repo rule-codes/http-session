@@ -83,7 +83,7 @@
         }
 
         func serialize(_ output: Int, into buffer: inout [Byte]) {
-            buffer.append(contentsOf: [Byte](utf8: "\(output)"))
+            buffer.append(utf8: "\(output)")
         }
     }
 #endif

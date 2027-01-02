@@ -96,10 +96,10 @@ struct `HTTP.Session Tests` {
             }
             let second = await current.value
             var response = HTTP.Router.Response.blank
-            response.content = Swift.Array("\(first),\(second)".utf8).map(Byte.init(bitPattern:))
+            response.content = [Byte](utf8: "\(first),\(second)")
             return response
         }
-        #expect(taken.content == Swift.Array("4,0".utf8).map(Byte.init(bitPattern:)))
+        #expect(taken.content == [Byte](utf8: "4,0"))
     }
 }
 
@@ -120,7 +120,7 @@ extension `HTTP.Session Tests` {
         static var contentType: HTTP.MediaType { .plain }
 
         func parse(_ input: inout [Byte]) throws(HTTP.Router.Error) -> Swift.Int {
-            guard let visits = Swift.Int(Swift.String(decoding: input.map(\.bitPattern), as: UTF8.self)) else {
+            guard let visits = Swift.Int(Swift.String(decoding: input, as: UTF8.self)) else {
                 throw .malformed
             }
             input = []
@@ -128,7 +128,7 @@ extension `HTTP.Session Tests` {
         }
 
         func serialize(_ output: Swift.Int, into buffer: inout [Byte]) {
-            buffer.append(contentsOf: "\(output)".utf8.map(Byte.init(bitPattern:)))
+            buffer.append(utf8: "\(output)")
         }
     }
 }
