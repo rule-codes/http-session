@@ -15,7 +15,7 @@ struct `HTTP.Session Tests` {
 
     static func session() throws -> HTTP.Session<Visits> {
         HTTP.Session(
-            HTTP.Cookie.Set(try IETF.RFC.`10025`.Cookie.Name("visits"), Visits(), path: [], maxAge: .seconds(60), httpOnly: true),
+            HTTP.Cookie.Set(try IETF.RFC.`10025`.Cookie.Name("visits"), Visits(), path: [], maxAge: .seconds(60), scripts: .restricted),
             initial: 0
         )
     }
